@@ -73,7 +73,7 @@ class BaseConverterLogic:
             return None
         
         return {
-            'dec': decimal_value,
+            'dec': BaseConverterLogic.convert_from_decimal(decimal_num, 10),
             'bin': BaseConverterLogic.convert_from_decimal(decimal_num, 2),
             'oct': BaseConverterLogic.convert_from_decimal(decimal_num, 8),
             'hex': BaseConverterLogic.convert_from_decimal(decimal_num, 16)
@@ -115,5 +115,5 @@ class BaseConverterLogic:
             'dec': BaseConverterLogic.convert_from_decimal(decimal_num, 10),
             'bin': BaseConverterLogic.convert_from_decimal(decimal_num, 2),
             'oct': BaseConverterLogic.convert_from_decimal(decimal_num, 8),
-            'hex': hex_value.upper()
+            'hex': hex_value
         }
