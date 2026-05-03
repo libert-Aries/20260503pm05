@@ -21,6 +21,34 @@ class BaseConverterApp:
         self.setup_ui()
         self.refresh_history_display()
         
+        self.root.protocol("WM_DELETE_WINDOW", self.on_closing)
+        
+    def on_closing(self):
+        self._try_save_current_values()
+        self.root.destroy()
+    
+    def _try_save_current_values(self):
+        current_values = {
+            'dec': self.dec_var.get(),
+            'bin': self.bin_var.get(),
+            'oct': self.oct_var.get(),
+            'hex': self.hex_var.get()
+        }
+        
+        dec_value = current_values['dec']
+        if not dec_value or dec_value in ["-", "+"]:
+            return
+        
+        if current_values != self.last_valid_values:
+            if self.history_manager.add_record(
+                current_values['dec'],
+                current_values['bin'],
+                current_values['oct'],
+                current_values['hex'],
+                "自动保存"
+            ):
+                self.last_valid_values = current_values.copy()
+        
     def setup_ui(self):
         main_frame = ttk.Frame(self.root, padding="10")
         main_frame.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))

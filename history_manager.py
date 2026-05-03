@@ -4,6 +4,8 @@ import os
 
 
 class HistoryManager:
+    MAX_HISTORY_COUNT = 100
+    
     def __init__(self, history_file="conversion_history.json"):
         self.history_file = history_file
         self.history = []
@@ -17,8 +19,13 @@ class HistoryManager:
         try:
             with open(self.history_file, 'r', encoding='utf-8') as f:
                 self.history = json.load(f)
+            self._enforce_limit()
         except (json.JSONDecodeError, IOError):
             self.history = []
+    
+    def _enforce_limit(self):
+        if len(self.history) > self.MAX_HISTORY_COUNT:
+            self.history = self.history[:self.MAX_HISTORY_COUNT]
     
     def save_history(self):
         try:
@@ -46,6 +53,7 @@ class HistoryManager:
         }
         
         self.history.insert(0, history_item)
+        self._enforce_limit()
         self.save_history()
         return True
     
